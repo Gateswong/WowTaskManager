@@ -10,6 +10,7 @@ addonTable.addon = addon
 
 function addon:OnInitialize()
     addon.guid = UnitGUID("player") -- cache guid call
+    addon.initialized = false
 
     -- TODO back up config in case of crash?
     -- TODO and/or use import strings so people can share QuestIDs they find
@@ -37,7 +38,10 @@ function addon:OnEnable()
             addon:PurgeExpired() -- could be daily
             local changed = addon:UpdateAll()
             if changed then addon:RefreshWindow() end
-            if TM_WINDOW.shown then addon:ShowWindow() end
+            if TM_WINDOW.shown and not addon.initialized then
+                addon:ShowWindow()
+                addon.initialized = true
+            end
         end
 
         --local finish = debugprofilestop()
