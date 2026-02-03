@@ -15,7 +15,7 @@ function addon:OnInitialize()
     -- TODO and/or use import strings so people can share QuestIDs they find
     if not TM_TASKS then TM_TASKS = {} end
     if not TM_STATUS then TM_STATUS = {} end
-    if not TM_WINDOW then TM_WINDOW = { width = 333, height = 500, scale = 1.0 } end
+    if not TM_WINDOW then TM_WINDOW = { width = 333, height = 500, scale = 1.0, shown = false } end
 
     LibStub:GetLibrary("LibDataBroker-1.1"):NewDataObject(L["Title"], {
         type = "launcher",
@@ -37,6 +37,7 @@ function addon:OnEnable()
             addon:PurgeExpired() -- could be daily
             local changed = addon:UpdateAll()
             if changed then addon:RefreshWindow() end
+            if TM_WINDOW.shown then addon:ShowWindow() end
         end
 
         --local finish = debugprofilestop()
@@ -57,8 +58,10 @@ end
 
 function TM_AddonCompartmentFunc(addonName, buttonName, menuButtonFrame)
     if TM_FRAME and TM_FRAME:IsShown() then
+        TM_WINDOW.shown = false
         TM_FRAME:Hide()
     else
+        TM_WINDOW.shown = true
         addon:ShowWindow()
     end
 end
